@@ -18,7 +18,7 @@
     {
       "type": "bitmap",
       "file": "zadyma:font/logo.png",
-      "height": 22,
+      "height": 33,
       "ascent": 7,
       "chars": [
         "\ue003\ue004"
