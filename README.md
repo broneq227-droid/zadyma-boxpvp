@@ -1,6 +1,6 @@
 # ZADYMA.GG – paczka tekstur BoxPvP
 
-Logo w sidebarze i tła menu. Grafiki rysuje `tools/gui.py`, a całość składa:
+Logo w sidebarze. Paczkę składa:
 
 ```bash
 python3 tools/build.py
