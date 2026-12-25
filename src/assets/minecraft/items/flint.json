@@ -1,0 +1,19 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "ostrzalka",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/ostrzalka"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/flint"
+  }
+ }
+}
