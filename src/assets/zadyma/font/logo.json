@@ -1,0 +1,19 @@
+{
+  "providers": [
+    {
+      "type": "space",
+      "advances": {
+        "\ue002": -1
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "zadyma:font/logo.png",
+      "height": 22,
+      "ascent": 20,
+      "chars": [
+        "\ue000\ue001"
+      ]
+    }
+  ]
+}
