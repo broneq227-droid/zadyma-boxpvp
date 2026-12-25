@@ -1,0 +1,47 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "klucz_rzadka",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_rzadka"
+    }
+   },
+   {
+    "when": "klucz_epicka",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_epicka"
+    }
+   },
+   {
+    "when": "klucz_kostiumow",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_kostiumow"
+    }
+   },
+   {
+    "when": "klucz_czasu",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_czasu"
+    }
+   },
+   {
+    "when": "klucz_luckydrop",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_luckydrop"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/tripwire_hook"
+  }
+ }
+}
