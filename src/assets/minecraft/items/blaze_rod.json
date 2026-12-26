@@ -1,0 +1,19 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "usuwacz_pajeczyn",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/usuwacz_pajeczyn"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/blaze_rod"
+  }
+ }
+}
