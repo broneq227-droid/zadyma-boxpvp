@@ -1,7 +1,7 @@
 # Emotka gwiazdki do tekstu (poziom setu z /ulepsz): znak E100 w czcionce zadyma:ikony. Uruchamia ja build.py.
 import json, math
 from PIL import Image
-W, H, CX, CY, BIG, SMALL = 21, 20, 10, 10.6, 10.4, 5.5
+W, H, CX, CY, BIG, SMALL = 25, 24, 12, 12.7, 12.4, 6.6
 mix = lambda a, b, k: tuple(round(x + (y - x) * max(0, min(1, k))) for x, y in zip(a, b))
 POINTS = [(CX + math.sin(i * math.pi / 5) * (SMALL if i % 2 else BIG), CY - math.cos(i * math.pi / 5) * (SMALL if i % 2 else BIG)) for i in range(10)]
 def inside(x, y):
@@ -18,13 +18,13 @@ def star():
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for x, y in full:
         light = (x - CX) * .55 + (y - CY)  # im mniej, tym blizej swiatla z lewej gory
-        if (x, y) in outline: c = mix((190, 96, 0), (138, 62, 0), y / H)
-        elif (x, y) in rim: c = mix((255, 250, 190), (255, 224, 80), (light + 11) / 9) if light < -2 else mix((255, 200, 40), (236, 138, 6), (light + 2) / 9)
-        else: c = mix((255, 232, 90), (255, 188, 30), (light + 8) / 15)
+        if (x, y) in outline: c = mix((168, 58, 0), (112, 32, 0), y / H)
+        elif (x, y) in rim: c = mix((255, 226, 160), (255, 176, 70), (light + 13) / 11) if light < -2 else mix((255, 140, 24), (214, 84, 0), (light + 2) / 11)
+        else: c = mix((255, 172, 58), (255, 122, 12), (light + 10) / 18)
         im.putpixel((x, y), c + (255,))
-    for x, y in ((8, 7), (8, 8), (7, 8), (9, 6)):
-        if (x, y) in core: im.putpixel((x, y), (255, 255, 240, 255))
+    for x, y in ((10, 8), (10, 9), (9, 9), (9, 10), (8, 10), (11, 7)):
+        if (x, y) in core: im.putpixel((x, y), (255, 246, 224, 255))
     return im
 def build():
     A = 'src/assets/zadyma/'; star().save(A + 'textures/font/gwiazda.png')
-    json.dump({'providers': [{'type': 'bitmap', 'file': 'zadyma:font/gwiazda.png', 'height': 10, 'ascent': 8, 'chars': ['\uE100']}]}, open(A + 'font/ikony.json', 'w'))
+    json.dump({'providers': [{'type': 'bitmap', 'file': 'zadyma:font/gwiazda.png', 'height': 12, 'ascent': 9, 'chars': ['\uE100']}]}, open(A + 'font/ikony.json', 'w'))
