@@ -21,8 +21,5 @@ def sparks(im):
 def build():
     A = 'src/assets/zadyma/'
     sparks(star()).save(A + 'textures/item/bigwin.png')
-    # emotka gwiazdki do tekstu (poziom setu z /ulepsz): znak E100 w czcionce zadyma:ikony
-    star().crop((0, 1, 16, 15)).save(A + 'textures/font/gwiazda.png')
-    json.dump({'providers': [{'type': 'bitmap', 'file': 'zadyma:font/gwiazda.png', 'height': 7, 'ascent': 7, 'chars': ['\uE100']}]}, open(A + 'font/ikony.json', 'w'))
     json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': 'zadyma:item/bigwin'}}, open(A + 'models/item/bigwin.json', 'w'))
     json.dump({'model': {'type': 'minecraft:model', 'model': 'zadyma:item/bigwin'}}, open(A + 'items/bigwin.json', 'w'))
