@@ -14,7 +14,9 @@ def draw(c):
     for x, y in ((12, 2), (10, 4), (8, 6)): im.putpixel((x, y), shade(c, .5))  # jasne naciecia na krawedzi
     for i, p in enumerate(GEMS): im.putpixel(p, shade(c, .25 if i in (0, 2) else -.1))
     return im
-SWORDS = ('wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite')
+# Mini miecze do /txt: diamentowe, inny kolor na kazdym poziomie (zblizony do koloru setu)
+MINI = {'quartz': 'EFE3D6', 'amethyst': 'B468F0', 'gold': 'FFC21F', 'emerald': '18E065', 'netherite': '4A4548', 'redstone': 'F0301A', 'lapis': '2F6BE0',
+        'lime': 'B4FF2E', 'orange': 'FF7A1A', 'rose': 'FF4F7B', 'pink': 'FF9BEC', 'crimson': 'A01028', 'lemon': 'FFF780', 'violet': '6A22FF'}
 # Zdobione miecze na poziomy 8-14 w /txt: rodzaj i kolor setu
 FANCY = (('iron', 'emerald'), ('golden', 'quartz'), ('diamond', 'redstone'), ('golden', 'amethyst'), ('netherite', 'redstone'), ('netherite', 'gold'), ('netherite', 'amethyst'))
 # Mini miecz: ulozenie z minecraft:item/handheld, mniejsza skala i przesuniecie tak, zeby rekojesc zostala w dloni.
@@ -35,15 +37,17 @@ def build():
     select = lambda index, cases, other: {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'index': index,
                                           'cases': [{'when': w, 'model': m} for w, m in cases], 'fallback': other}
     small_one = {'parent': 'minecraft:item/handheld', 'display': mini_display()}
-    for n in SWORDS: save('mini_' + n, {**small_one, 'textures': {'layer0': f'minecraft:item/{n}_sword'}})
+    for n, c in MINI.items():
+        draw(c).save(f'{A}textures/item/mini_{n}.png')
+        save('mini_' + n, {**small_one, 'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/mini_{n}'}})
     for n, c in COLORS.items():
         draw(c).save(f'{A}textures/item/miecz_{n}.png')
         save(f'miecz_{n}', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/miecz_{n}'}})
-    looks = ['mini_' + n for n in SWORDS]
+    looks = ['mini_' + n for n in MINI]
     for kind, color in FANCY:
         layers = {'textures': {'layer0': f'minecraft:item/{kind}_sword', 'layer1': f'zadyma:item/miecz_{color}'}}
-        save(f'{kind}_{color}', {'parent': 'minecraft:item/handheld', **layers}); save(f'mini_{kind}_{color}', {**small_one, **layers})
-        looks += [f'{kind}_{color}', f'mini_{kind}_{color}']
+        save(f'{kind}_{color}', {'parent': 'minecraft:item/handheld', **layers})
+        looks.append(f'{kind}_{color}')
     # napis 0 = kolor setu, napis 1 = wyglad z /txt
     normal = select(0, [(f'miecz_{n}', model(f'zadyma:item/miecz_{n}')) for n in COLORS], model('minecraft:item/diamond_sword'))
     cases = [('diamond_sword', model('minecraft:item/diamond_sword'))] + [(n, model(f'zadyma:item/{n}')) for n in looks]  # czysty diament, bez ozdoby setu

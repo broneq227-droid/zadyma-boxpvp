@@ -12,45 +12,31 @@
     }
    },
    {
-    "when": "mini_wooden",
+    "when": "mini_quartz",
     "model": {
      "type": "minecraft:model",
-     "model": "zadyma:item/mini_wooden"
+     "model": "zadyma:item/mini_quartz"
     }
    },
    {
-    "when": "mini_stone",
+    "when": "mini_amethyst",
     "model": {
      "type": "minecraft:model",
-     "model": "zadyma:item/mini_stone"
+     "model": "zadyma:item/mini_amethyst"
     }
    },
    {
-    "when": "mini_copper",
+    "when": "mini_gold",
     "model": {
      "type": "minecraft:model",
-     "model": "zadyma:item/mini_copper"
+     "model": "zadyma:item/mini_gold"
     }
    },
    {
-    "when": "mini_iron",
+    "when": "mini_emerald",
     "model": {
      "type": "minecraft:model",
-     "model": "zadyma:item/mini_iron"
-    }
-   },
-   {
-    "when": "mini_golden",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_golden"
-    }
-   },
-   {
-    "when": "mini_diamond",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_diamond"
+     "model": "zadyma:item/mini_emerald"
     }
    },
    {
@@ -61,17 +47,73 @@
     }
    },
    {
+    "when": "mini_redstone",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_redstone"
+    }
+   },
+   {
+    "when": "mini_lapis",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_lapis"
+    }
+   },
+   {
+    "when": "mini_lime",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_lime"
+    }
+   },
+   {
+    "when": "mini_orange",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_orange"
+    }
+   },
+   {
+    "when": "mini_rose",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_rose"
+    }
+   },
+   {
+    "when": "mini_pink",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_pink"
+    }
+   },
+   {
+    "when": "mini_crimson",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_crimson"
+    }
+   },
+   {
+    "when": "mini_lemon",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_lemon"
+    }
+   },
+   {
+    "when": "mini_violet",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/mini_violet"
+    }
+   },
+   {
     "when": "iron_emerald",
     "model": {
      "type": "minecraft:model",
      "model": "zadyma:item/iron_emerald"
-    }
-   },
-   {
-    "when": "mini_iron_emerald",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_iron_emerald"
     }
    },
    {
@@ -82,24 +124,10 @@
     }
    },
    {
-    "when": "mini_golden_quartz",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_golden_quartz"
-    }
-   },
-   {
     "when": "diamond_redstone",
     "model": {
      "type": "minecraft:model",
      "model": "zadyma:item/diamond_redstone"
-    }
-   },
-   {
-    "when": "mini_diamond_redstone",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_diamond_redstone"
     }
    },
    {
@@ -110,24 +138,10 @@
     }
    },
    {
-    "when": "mini_golden_amethyst",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_golden_amethyst"
-    }
-   },
-   {
     "when": "netherite_redstone",
     "model": {
      "type": "minecraft:model",
      "model": "zadyma:item/netherite_redstone"
-    }
-   },
-   {
-    "when": "mini_netherite_redstone",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_netherite_redstone"
     }
    },
    {
@@ -138,24 +152,10 @@
     }
    },
    {
-    "when": "mini_netherite_gold",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_netherite_gold"
-    }
-   },
-   {
     "when": "netherite_amethyst",
     "model": {
      "type": "minecraft:model",
      "model": "zadyma:item/netherite_amethyst"
-    }
-   },
-   {
-    "when": "mini_netherite_amethyst",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/mini_netherite_amethyst"
     }
    }
   ],
