@@ -14,10 +14,15 @@ def star():
                 f = min(1, max(0, (x + y) / 30)); r, g, b = (255, round(246 - 110 * f), round(150 - 150 * f)); im.putpixel((x, y), (r, g, b, 255))
             elif inside(x, y, 8.6, 4.6): im.putpixel((x, y), (122, 62, 6, 255))
     for x, y in ((6, 5), (6, 6), (5, 6)): im.putpixel((x, y), (255, 255, 240, 255))
+    return im
+def sparks(im):
     for x, y in ((1, 2), (14, 3), (1, 13), (14, 13)): im.putpixel((x, y), (255, 244, 190, 255))
     return im
 def build():
     A = 'src/assets/zadyma/'
-    star().save(A + 'textures/item/bigwin.png')
+    sparks(star()).save(A + 'textures/item/bigwin.png')
+    # emotka gwiazdki do tekstu (poziom setu z /ulepsz): znak E100 w czcionce zadyma:ikony
+    star().crop((0, 1, 16, 15)).save(A + 'textures/font/gwiazda.png')
+    json.dump({'providers': [{'type': 'bitmap', 'file': 'zadyma:font/gwiazda.png', 'height': 7, 'ascent': 7, 'chars': ['\uE100']}]}, open(A + 'font/ikony.json', 'w'))
     json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': 'zadyma:item/bigwin'}}, open(A + 'models/item/bigwin.json', 'w'))
     json.dump({'model': {'type': 'minecraft:model', 'model': 'zadyma:item/bigwin'}}, open(A + 'items/bigwin.json', 'w'))
