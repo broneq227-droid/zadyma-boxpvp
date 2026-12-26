@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "zadyma:kostium_astronauta"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "zadyma:kostium_astronauta"
+      }
+    ]
+  }
+}

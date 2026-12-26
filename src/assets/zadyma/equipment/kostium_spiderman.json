@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "zadyma:kostium_spiderman"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "zadyma:kostium_spiderman"
+      }
+    ]
+  }
+}

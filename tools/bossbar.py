@@ -1,5 +1,5 @@
 # Wlasne paski eventow na bossbarach gry (182x5). Kazdy event ma swoj kolor, ktorego nie uzywa nic innego w trybie:
-# rozowy = piniata, niebieski = gwiazdy, zielony = bloki, fioletowy = KOTH, bialy = zabojstwa. Uruchamia je build.py.
+# rozowy = piniata, niebieski = gwiazdy, zielony = bloki, fioletowy = KOTH, bialy = zabojstwa, zolty = godzina kowala (i zolte paski AFK). Uruchamia je build.py.
 import os, random
 from PIL import Image
 W, H = 182, 5
@@ -56,7 +56,15 @@ def kills(full):  # czerwien z cieciami mieczem
         if full: return mix(c, WHITE, .85) if slash else mix(c, BLACK, .45) if shade else shine(c, y)
         return mix(rgb('2B0A0E'), WHITE, .2) if slash else rgb('2B0A0E')
     return paint(pixel)
-BARS = {'pink': pinata, 'blue': stars, 'green': blocks, 'purple': koth, 'white': kills}
+def forge(full):  # rozgrzane zelazo z iskrami i sladami mlota
+    r = random.Random(9); sparks = {(r.randrange(3, W - 3), r.choice((1, 2, 3))) for _ in range(30)}
+    def pixel(x, y, edge):
+        c = ramp(['B8260A', 'FF5A12', 'FFA31F', 'FFE36B'], x / (W - 1)); dent = x % 14 in (0, 1)
+        if edge: return mix(c, BLACK, .68) if full else rgb('0F0D0C')
+        if full: return mix(c, WHITE, .75) if (x, y) in sparks else mix(c, BLACK, .2) if dent and y > 1 else shine(c, y)
+        return mix(rgb('2B2724'), c, .3) if (x, y) in sparks else rgb('1F1C1A') if dent else mix(rgb('2B2724'), WHITE, .08 if y == 1 else 0)
+    return paint(pixel)
+BARS = {'yellow': forge, 'pink': pinata, 'blue': stars, 'green': blocks, 'purple': koth, 'white': kills}
 def build():
     D = 'src/assets/minecraft/textures/gui/sprites/boss_bar/'; os.makedirs(D, exist_ok=True)
     for color, draw in BARS.items(): draw(True).save(f'{D}{color}_progress.png'); draw(False).save(f'{D}{color}_background.png')
