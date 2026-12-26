@@ -1,1 +1,1 @@
-{"providers": [{"type": "bitmap", "file": "zadyma:font/gwiazda.png", "height": 12, "ascent": 9, "chars": ["\ue100"]}]}
+{"providers": [{"type": "bitmap", "file": "zadyma:font/gwiazda.png", "height": 9, "ascent": 8, "chars": ["\ue100"]}]}
