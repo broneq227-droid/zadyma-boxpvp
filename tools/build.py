@@ -11,6 +11,7 @@ json.dump({'providers': [{'type': 'space', 'advances': {'\uE002': -1}}, bitmap('
 import keys; keys.build()  # klucze do skrzyn
 import ostrzalka; ostrzalka.build()
 import miecze; miecze.build()
+import runy; runy.build()
 json.dump({'pack': {'description': 'ZADYMA.GG', 'pack_format': 75, 'supported_formats': [15, 999], 'min_format': 15, 'max_format': 999}}, open('src/pack.mcmeta', 'w'), indent=2)
 with zipfile.ZipFile('zadyma.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in sorted(os.walk('src')):

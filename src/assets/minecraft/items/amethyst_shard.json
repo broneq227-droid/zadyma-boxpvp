@@ -1,0 +1,103 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "odlamek",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/odlamek"
+    }
+   },
+   {
+    "when": "runa_sila_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_sila_1"
+    }
+   },
+   {
+    "when": "runa_sila_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_sila_2"
+    }
+   },
+   {
+    "when": "runa_sila_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_sila_3"
+    }
+   },
+   {
+    "when": "runa_odpornosc_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_odpornosc_1"
+    }
+   },
+   {
+    "when": "runa_odpornosc_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_odpornosc_2"
+    }
+   },
+   {
+    "when": "runa_odpornosc_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_odpornosc_3"
+    }
+   },
+   {
+    "when": "runa_szczescie_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_szczescie_1"
+    }
+   },
+   {
+    "when": "runa_szczescie_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_szczescie_2"
+    }
+   },
+   {
+    "when": "runa_szczescie_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_szczescie_3"
+    }
+   },
+   {
+    "when": "runa_uderzenie_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_uderzenie_1"
+    }
+   },
+   {
+    "when": "runa_uderzenie_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_uderzenie_2"
+    }
+   },
+   {
+    "when": "runa_uderzenie_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_uderzenie_3"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/amethyst_shard"
+  }
+ }
+}
