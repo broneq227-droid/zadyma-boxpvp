@@ -1,0 +1,35 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "kotwica",
+    "model": {
+     "type": "minecraft:condition",
+     "property": "minecraft:fishing_rod/cast",
+     "on_true": {
+      "type": "minecraft:model",
+      "model": "zadyma:item/kotwica_rzut"
+     },
+     "on_false": {
+      "type": "minecraft:model",
+      "model": "zadyma:item/kotwica"
+     }
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:condition",
+   "property": "minecraft:fishing_rod/cast",
+   "on_true": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/fishing_rod_cast"
+   },
+   "on_false": {
+    "type": "minecraft:model",
+    "model": "minecraft:item/fishing_rod"
+   }
+  }
+ }
+}
