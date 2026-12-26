@@ -1,5 +1,5 @@
 # Ozdoby mieczy: kolorowa smuga na ostrzu i kamienie w jelcu, nakladane na zwykly diamentowy miecz z gry. Uruchamia je build.py.
-import json, os
+import json, math, os
 from PIL import Image
 COLORS = {'quartz': 'EFE3D6', 'iron': 'D5DDDD', 'netherite': '4A4548', 'redstone': 'F0301A', 'copper': 'D0764F', 'gold': 'FFD93B',
           'emerald': '18E065', 'lapis': '2F6BE0', 'amethyst': 'B468F0', 'resin': 'FF8A1F'}
@@ -14,13 +14,32 @@ def draw(c):
     for x, y in ((12, 2), (10, 4), (8, 6)): im.putpixel((x, y), shade(c, .5))  # jasne naciecia na krawedzi
     for i, p in enumerate(GEMS): im.putpixel(p, shade(c, .25 if i in (0, 2) else -.1))
     return im
+SWORDS = ('wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite')
+# Mini miecz: ulozenie z minecraft:item/handheld, mniejsza skala i przesuniecie tak, zeby rekojesc zostala w dloni.
+def small(z, move, big, scale):
+    a = math.radians(225 + z); r = 5 * math.sqrt(2) * (big - scale)
+    return [round(v, 2) for v in (move[0], move[1] + r * math.sin(a), move[2] + r * math.cos(a))]
+def mini_display():
+    third, first = small(55, (0, 4, .5), .85, .45), small(25, (1.13, 3.2, 1.13), .68, .38); d = {}
+    for side, k in (('righthand', 1), ('lefthand', -1)):
+        d['thirdperson_' + side] = {'rotation': [0, -90 * k, 55 * k], 'translation': third, 'scale': [.45] * 3}
+        d['firstperson_' + side] = {'rotation': [0, -90 * k, 25 * k], 'translation': first, 'scale': [.38] * 3}
+    return {**d, 'gui': {'scale': [.6] * 3}, 'ground': {'translation': [0, 2, 0], 'scale': [.3] * 3}}
 def build():
     A = 'src/assets/zadyma/'
     for d in (A + 'textures/item', A + 'models/item', 'src/assets/minecraft/items'): os.makedirs(d, exist_ok=True)
-    model = lambda m: {'type': 'minecraft:model', 'model': m}; cases = []
+    model = lambda m: {'type': 'minecraft:model', 'model': m}
+    save = lambda n, m: json.dump(m, open(f'{A}models/item/{n}.json', 'w'))
+    select = lambda index, cases, other: {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'index': index,
+                                          'cases': [{'when': w, 'model': m} for w, m in cases], 'fallback': other}
+    small_one = {'parent': 'minecraft:item/handheld', 'display': mini_display()}
+    for n in SWORDS: save('mini_' + n, {**small_one, 'textures': {'layer0': f'minecraft:item/{n}_sword'}})
     for n, c in COLORS.items():
         draw(c).save(f'{A}textures/item/miecz_{n}.png')
-        json.dump({'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/miecz_{n}'}}, open(f'{A}models/item/miecz_{n}.json', 'w'))
-        cases.append({'when': f'miecz_{n}', 'model': model(f'zadyma:item/miecz_{n}')})
-    json.dump({'model': {'type': 'minecraft:select', 'property': 'minecraft:custom_model_data', 'cases': cases, 'fallback': model('minecraft:item/diamond_sword')}},
-              open('src/assets/minecraft/items/diamond_sword.json', 'w'), indent=1)
+        layers = {'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/miecz_{n}'}}
+        save(f'miecz_{n}', {'parent': 'minecraft:item/handheld', **layers}); save(f'mini_miecz_{n}', {**small_one, **layers})
+    # napis 0 = kolor setu, napis 1 = wyglad wybrany w /txt
+    normal = select(0, [(f'miecz_{n}', model(f'zadyma:item/miecz_{n}')) for n in COLORS], model('minecraft:item/diamond_sword'))
+    mini = select(0, [(f'miecz_{n}', model(f'zadyma:item/mini_miecz_{n}')) for n in COLORS], model('zadyma:item/mini_diamond'))
+    looks = [('mini', mini)] + [('mini_' + n, model(f'zadyma:item/mini_{n}')) for n in SWORDS]
+    json.dump({'model': select(1, looks, normal)}, open('src/assets/minecraft/items/diamond_sword.json', 'w'), indent=1)
