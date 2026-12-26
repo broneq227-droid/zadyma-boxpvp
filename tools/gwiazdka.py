@@ -18,7 +18,7 @@ def star():
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     for x, y in full:
         light = (x - CX) * .55 + (y - CY)  # im mniej, tym blizej swiatla z lewej gory
-        if (x, y) in outline: c = mix((168, 58, 0), (112, 32, 0), y / H)
+        if (x, y) in outline: c = (0, 0, 0)
         elif (x, y) in rim: c = mix((255, 226, 160), (255, 176, 70), (light + 13) / 11) if light < -2 else mix((255, 140, 24), (214, 84, 0), (light + 2) / 11)
         else: c = mix((255, 172, 58), (255, 122, 12), (light + 10) / 18)
         im.putpixel((x, y), c + (255,))
