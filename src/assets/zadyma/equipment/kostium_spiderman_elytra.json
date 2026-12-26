@@ -1,0 +1,20 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "zadyma:kostium_spiderman"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "zadyma:kostium_spiderman"
+      }
+    ],
+    "wings": [
+      {
+        "texture": "minecraft:elytra",
+        "use_player_texture": true
+      }
+    ]
+  }
+}

@@ -65,14 +65,49 @@ def astronauta():
     leg = lambda s, x, y, w: grey if y in (4, 5) else orange if y == 2 else white
     return body, arm, leg, lambda s, x, y, w: dark if y > 9 else grey if y == 7 else 'D5DAE4' if y > 7 else None
 
+# Ikona 16x16: napiersnik z kolorami stroju; x = tulow i rekawy, o = obrys
+ICON = """
+................
+..oooo....oooo..
+.oxxxxo..oxxxxo.
+.oxxxxxooxxxxxo.
+.oxxxxxxxxxxxxo.
+.oxxxxxxxxxxxxo.
+.ooxxxxxxxxxxoo.
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oxxxxxxxxo...
+...oooooooooo...
+................""".strip().split('\n')
+def icon(top):
+    im = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    def cloth(x, y):  # przod tulowia i rekawow ze stroju
+        row = max(0, min(11, y - 2))
+        return top.getpixel((20 + x - 4, 20 + row)) if 4 <= x <= 11 else top.getpixel((44 + (x if x < 4 else 15 - x) % 4, 20 + row))
+    for y in range(16):
+        for x in range(16):
+            if ICON[y][x] == 'x': im.putpixel((x, y), cloth(x, y))
+            elif ICON[y][x] == 'o': im.putpixel((x, y), shade(cloth(max(2, min(13, x)), y), .42))
+    return im
+
 SUITS = {'spiderman': spiderman, 'hulk': hulk, 'astronauta': astronauta}
 
 def build():
-    os.makedirs(ASSETS + '/equipment', exist_ok=True)
+    for d in ('equipment', 'items', 'models/item', 'textures/item'): os.makedirs(f'{ASSETS}/{d}', exist_ok=True)
     for name, suit in SUITS.items():
         body, arm, leg, boot = suit()
         top, legs = Image.new('RGBA', (64, 32), (0, 0, 0, 0)), Image.new('RGBA', (64, 32), (0, 0, 0, 0))
         paint(top, BODY, body); paint(top, ARM, arm); paint(top, LEG, boot); paint(legs, LEG, leg)
         for layer, img in (('humanoid', top), ('humanoid_leggings', legs)):
             path = f'{ASSETS}/textures/entity/equipment/{layer}'; os.makedirs(path, exist_ok=True); img.save(f'{path}/kostium_{name}.png', optimize=True)
-        json.dump({'layers': {k: [{'texture': f'zadyma:kostium_{name}'}] for k in ('humanoid', 'humanoid_leggings')}}, open(f'{ASSETS}/equipment/kostium_{name}.json', 'w'), indent=2)
+        layers = {k: [{'texture': f'zadyma:kostium_{name}'}] for k in ('humanoid', 'humanoid_leggings')}
+        json.dump({'layers': layers}, open(f'{ASSETS}/equipment/kostium_{name}.json', 'w'), indent=2)
+        # ten sam stroj, gdy gracz nosi elytre
+        json.dump({'layers': {**layers, 'wings': [{'texture': 'minecraft:elytra', 'use_player_texture': True}]}}, open(f'{ASSETS}/equipment/kostium_{name}_elytra.json', 'w'), indent=2)
+        icon(top).save(f'{ASSETS}/textures/item/kostium_{name}.png')
+        json.dump({'parent': 'minecraft:item/generated', 'textures': {'layer0': f'zadyma:item/kostium_{name}'}}, open(f'{ASSETS}/models/item/kostium_{name}.json', 'w'))
+        json.dump({'model': {'type': 'minecraft:model', 'model': f'zadyma:item/kostium_{name}'}}, open(f'{ASSETS}/items/kostium_{name}.json', 'w'))
