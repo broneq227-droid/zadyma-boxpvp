@@ -1,0 +1,82 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "miecz_quartz",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_quartz"
+    }
+   },
+   {
+    "when": "miecz_iron",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_iron"
+    }
+   },
+   {
+    "when": "miecz_netherite",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_netherite"
+    }
+   },
+   {
+    "when": "miecz_redstone",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_redstone"
+    }
+   },
+   {
+    "when": "miecz_copper",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_copper"
+    }
+   },
+   {
+    "when": "miecz_gold",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_gold"
+    }
+   },
+   {
+    "when": "miecz_emerald",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_emerald"
+    }
+   },
+   {
+    "when": "miecz_lapis",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_lapis"
+    }
+   },
+   {
+    "when": "miecz_amethyst",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_amethyst"
+    }
+   },
+   {
+    "when": "miecz_resin",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/miecz_resin"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/diamond_sword"
+  }
+ }
+}
