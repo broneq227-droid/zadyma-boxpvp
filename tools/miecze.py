@@ -15,6 +15,8 @@ def draw(c):
     for i, p in enumerate(GEMS): im.putpixel(p, shade(c, .25 if i in (0, 2) else -.1))
     return im
 SWORDS = ('wooden', 'stone', 'copper', 'iron', 'golden', 'diamond', 'netherite')
+# Zdobione miecze na poziomy 8-14 w /txt: rodzaj i kolor setu
+FANCY = (('iron', 'emerald'), ('golden', 'quartz'), ('diamond', 'redstone'), ('golden', 'amethyst'), ('netherite', 'redstone'), ('netherite', 'gold'), ('netherite', 'amethyst'))
 # Mini miecz: ulozenie z minecraft:item/handheld, mniejsza skala i przesuniecie tak, zeby rekojesc zostala w dloni.
 def small(z, move, big, scale):
     a = math.radians(225 + z); r = 5 * math.sqrt(2) * (big - scale)
@@ -36,10 +38,13 @@ def build():
     for n in SWORDS: save('mini_' + n, {**small_one, 'textures': {'layer0': f'minecraft:item/{n}_sword'}})
     for n, c in COLORS.items():
         draw(c).save(f'{A}textures/item/miecz_{n}.png')
-        layers = {'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/miecz_{n}'}}
-        save(f'miecz_{n}', {'parent': 'minecraft:item/handheld', **layers}); save(f'mini_miecz_{n}', {**small_one, **layers})
-    # napis 0 = kolor setu, napis 1 = wyglad wybrany w /txt
+        save(f'miecz_{n}', {'parent': 'minecraft:item/handheld', 'textures': {'layer0': 'minecraft:item/diamond_sword', 'layer1': f'zadyma:item/miecz_{n}'}})
+    looks = ['mini_' + n for n in SWORDS]
+    for kind, color in FANCY:
+        layers = {'textures': {'layer0': f'minecraft:item/{kind}_sword', 'layer1': f'zadyma:item/miecz_{color}'}}
+        save(f'{kind}_{color}', {'parent': 'minecraft:item/handheld', **layers}); save(f'mini_{kind}_{color}', {**small_one, **layers})
+        looks += [f'{kind}_{color}', f'mini_{kind}_{color}']
+    # napis 0 = kolor setu, napis 1 = wyglad z /txt
     normal = select(0, [(f'miecz_{n}', model(f'zadyma:item/miecz_{n}')) for n in COLORS], model('minecraft:item/diamond_sword'))
-    mini = select(0, [(f'miecz_{n}', model(f'zadyma:item/mini_miecz_{n}')) for n in COLORS], model('zadyma:item/mini_diamond'))
-    looks = [('mini', mini)] + [('mini_' + n, model(f'zadyma:item/mini_{n}')) for n in SWORDS]
-    json.dump({'model': select(1, looks, normal)}, open('src/assets/minecraft/items/diamond_sword.json', 'w'), indent=1)
+    cases = [('diamond_sword', model('minecraft:item/diamond_sword'))] + [(n, model(f'zadyma:item/{n}')) for n in looks]  # czysty diament, bez ozdoby setu
+    json.dump({'model': select(1, cases, normal)}, open('src/assets/minecraft/items/diamond_sword.json', 'w'), indent=1)
