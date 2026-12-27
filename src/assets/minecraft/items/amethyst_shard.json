@@ -93,6 +93,48 @@
      "type": "minecraft:model",
      "model": "zadyma:item/runa_uderzenie_3"
     }
+   },
+   {
+    "when": "runa_wampiryzm_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_wampiryzm_1"
+    }
+   },
+   {
+    "when": "runa_wampiryzm_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_wampiryzm_2"
+    }
+   },
+   {
+    "when": "runa_wampiryzm_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_wampiryzm_3"
+    }
+   },
+   {
+    "when": "runa_drop_1",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_drop_1"
+    }
+   },
+   {
+    "when": "runa_drop_2",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_drop_2"
+    }
+   },
+   {
+    "when": "runa_drop_3",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/runa_drop_3"
+    }
    }
   ],
   "fallback": {

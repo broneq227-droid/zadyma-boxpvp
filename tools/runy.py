@@ -1,11 +1,13 @@
-# Runy (4 rodzaje x 3 jasnosci symbolu) i gwiezdny odlamek 16x16, nakladane na odlamek ametystu. Uruchamia je build.py.
+# Runy (6 rodzajow x 3 jasnosci symbolu) i gwiezdny odlamek 16x16, nakladane na odlamek ametystu. Uruchamia je build.py.
 import json, os
 from PIL import Image
 GLYPHS = {
     'sila': ('FF4545', ['..##..', '..##..', '..##..', '..##..', '######', '..##..', '..##..']),
     'odpornosc': ('46A0FF', ['######', '######', '##..##', '##..##', '##..##', '.####.', '..##..']),
     'szczescie': ('4FE36A', ['##..##', '##..##', '..##..', '##..##', '##..##', '..#...', '...#..']),
-    'uderzenie': ('FFC52E', ['...###', '..##..', '.##...', '#####.', '..##..', '.##...', '##....'])}
+    'uderzenie': ('FFC52E', ['...###', '..##..', '.##...', '#####.', '..##..', '.##...', '##....']),
+    'wampiryzm': ('B14DFF', ['..##..', '..##..', '.####.', '######', '######', '######', '.####.']),
+    'drop': ('2FE0B5', ['..##..', '.####.', '######', '..##..', '..##..', '......', '######'])}
 rgb = lambda c: tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 mix = lambda a, b, k: tuple(round(x + (y - x) * k) for x, y in zip(a, b))
 def rune(name, tier):
