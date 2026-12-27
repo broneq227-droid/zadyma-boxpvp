@@ -65,53 +65,75 @@ def astronauta():
     leg = lambda s, x, y, w: grey if y in (4, 5) else orange if y == 2 else white
     return body, arm, leg, lambda s, x, y, w: dark if y > 9 else grey if y == 7 else 'D5DAE4' if y > 7 else None
 
-def nocny_lowca():
-    navy, deep, teal, silver, glow = '1D2B4A', '131C33', '2C7F8C', 'C9D4E6', '7FF0E4'
-    moon = {(3, 2), (4, 2), (2, 3), (3, 3), (2, 4), (2, 5), (3, 5), (3, 6), (4, 6), (5, 6), (4, 5)}
+def pudzian():
+    """Umiesniony silacz: gola klata, pas ciezarowca, spodenki i owijki na nadgarstkach."""
+    skin, hi, lo, deep = 'D9A078', 'EDBB93', 'B57A55', '8F5A3C'
+    belt, buckle, shorts, stripe, wrap = '4A2E1C', 'E6B84A', 'B3262B', 'F2F2F2', 'E9E4D8'
+    pal = {'s': skin, 'h': hi, 'l': lo, 'd': deep}
+    front = ['lsll', 'shhs', 'hhhl', 'shhd', 'lddd', 'slhl', 'ldld', 'slhl', 'ldld']  # lewa polowa: bark, klata, szesciopak
+    back = ['shsl', 'hhsd', 'hhsd', 'shhd', 'lshd', 'dlsd', 'sdld', 'ssld', 'slsd']
     def body(s, x, y, w):
-        if s == 'przod' and (x, y) in moon: return silver if (x, y) != (2, 4) else glow
-        if y == 9: return teal if x % 3 else silver
-        if s == 'przod' and x + y in (1, 8 + 7): return teal
-        if s == 'tyl': return teal if x in (0, 7) else deep if (x + y) % 5 == 0 else navy
-        return deep if y > 9 or (x * 2 + y) % 6 == 0 else navy
-    arm = lambda s, x, y, w: silver if y in (3, 8) else teal if y > 8 else deep if (x + y) % 4 == 0 else navy
-    leg = lambda s, x, y, w: teal if s in ('bok', 'bok2') and x in (1, 2) else deep if (x + y) % 4 == 0 else navy
-    return body, arm, leg, lambda s, x, y, w: silver if y == 7 else deep if y > 7 else None
+        if y in (9, 10): return buckle if s == 'przod' and x in (3, 4) else belt
+        if y == 11: return shorts
+        if s in ('przod', 'tyl'): return pal[(front if s == 'przod' else back)[y][min(x, 7 - x)]]
+        return lo if y % 3 == 2 else skin
+    def arm(s, x, y, w):
+        if y in (9, 10): return wrap if (x + y) % 3 else 'CFC7B4'
+        if y == 11: return skin
+        if y in (0, 1): return hi if x in (1, 2) else skin          # bark
+        if y == 2: return lo
+        if y in (3, 4, 5): return hi if x in (1, 2) and y < 5 else lo if x == 3 else skin  # biceps
+        return deep if y == 6 and x in (1, 2) else lo if x == 3 else skin
+    def leg(s, x, y, w):
+        if y < 6: return stripe if s in ('bok', 'bok2') and x in (1, 2) else shorts
+        return lo if y == 6 or x == 3 else hi if s == 'przod' and x == 1 and y < 9 else skin
+    return body, arm, leg, lambda s, x, y, w: '1E1F24' if y > 9 else stripe if y == 9 else None
 
-def najemnik():
-    coal, dark, lime, sand, strap = '3B4048', '262A31', 'A8E04A', 'B9A27A', '6E5B3C'
+def lowca():
+    """Wysuszony na pustyni nieumarly lowca: popekana skora, bandaze i poszarpany plaszcz."""
+    skin, crack, bone, band, cloth, rag, sash = '9C8257', '5F4A2C', 'D8CBA2', 'CDB98C', '5A3B2A', '3E281D', '2F8F83'
+    dry = lambda x, y, k: crack if (x * 5 + y * 3 + k) % 11 == 0 else skin
     def body(s, x, y, w):
-        if y == 9: return dark if x not in (3, 4) else lime
-        if s in ('przod', 'tyl'):
-            if y == x + 1 or y == x + 2: return strap
-            if s == 'przod' and 5 <= x <= 6 and 2 <= y <= 3: return lime
-            if s == 'przod' and y in (6, 7) and x in (1, 2, 5, 6): return dark if y == 6 else strap
-            return sand if 1 <= x <= 6 and y < 9 else coal
-        return coal if y % 3 else dark
-    arm = lambda s, x, y, w: dark if y > 9 else lime if y == 3 else sand if y < 3 else dark if y in (6, 7) else coal
-    leg = lambda s, x, y, w: sand if s == 'przod' and y in (5, 6) else strap if y == 2 else dark if (x + y * 2) % 7 == 0 else coal
-    return body, arm, leg, lambda s, x, y, w: dark if y > 9 else strap if y == 8 else coal if y > 7 else None
+        if y == 8: return sash
+        if s == 'przod':
+            if x in (2, 3, 4, 5) and 1 <= y <= 6: return bone if y % 2 == 0 and x != 3 else crack if y % 2 == 0 else dry(x, y, 2)  # zebra
+            return cloth if (x + y) % 5 else rag
+        if s == 'tyl' and x + 1 == y: return bone  # pas od kolczanu
+        return rag if y > 9 and (x + y) % 2 else cloth if (x * 3 + y) % 7 else rag
+    def arm(s, x, y, w):
+        if y < 4: return cloth if y < 3 or x % 2 else rag
+        return band if y in (5, 6, 9) or (y == 8 and x > 1) else dry(x, y, 0)
+    def leg(s, x, y, w):
+        if y < 5 or (y == 5 and x % 2): return rag if (x + y * 2) % 5 == 0 else cloth
+        return band if y in (7, 8) and (x + y) % 4 else dry(x, y, 4)
+    return body, arm, leg, lambda s, x, y, w: (band if y == 9 else dry(x, y, 1)) if y > 8 else None
 
 # --- glowy jako modele 3D (gra zaklada je na glowe gracza): kwadratowa glowa 8x8 na kazdej scianie i dodatki ---
 
-def head_lowca(face, x, y):
-    navy, deep, teal, glow, dark = '1D2B4A', '131C33', '2C7F8C', '7FF0E4', '0A0E1A'
+def head_pudzian(face, x, y):
+    skin, hi, lo, hair, sweat = 'D9A078', 'EDBB93', 'B57A55', '3A2A20', 'B3262B'
+    if face == 'gora': return hair
+    if y == 2: return sweat  # opaska
     if face == 'przod':
-        if 1 <= x <= 6 and 2 <= y <= 6:
-            if y == 4 and x in (2, 5): return glow
-            return dark if y < 6 else teal
-        return teal if (x in (1, 6) and y == 1) or y == 7 else navy
-    if face == 'gora': return teal if x in (3, 4) else navy
-    return teal if y == 7 else deep if (x + y) % 5 == 0 else navy
+        if y < 2: return hair if y == 0 else skin
+        if y == 3: return hair if x in (1, 2, 5, 6) else skin
+        if y == 4: return {1: 'FFFFFF', 2: '2B4C7E', 5: '2B4C7E', 6: 'FFFFFF'}.get(x, skin)
+        if y == 5: return lo if x in (3, 4) else hi if x in (1, 6) else skin
+        if y == 6: return '7A3B32' if 2 <= x <= 5 else skin
+        return lo if x in (0, 3, 4, 7) else skin
+    return hair if y < 2 or face == 'tyl' and y < 4 else lo if y == 7 else skin
 
-def head_najemnik(face, x, y):
-    coal, dark, lime, pale, sand = '3B4048', '262A31', 'A8E04A', 'E4FFB0', 'B9A27A'
+def head_lowca(face, x, y):
+    skin, crack, bone, scarf, dark, eye, sash = '9C8257', '5F4A2C', 'D8CBA2', '5A3B2A', '1C130C', 'FFB23E', '2F8F83'
+    dry = crack if (x * 5 + y * 3) % 9 == 0 else skin
+    if face == 'gora': return scarf if (x + y) % 4 else '3E281D'
+    if y < 2: return sash if y == 1 else scarf
     if face == 'przod':
-        if y in (3, 4): return dark if x in (0, 7) else pale if y == 3 and x in (2, 3) else lime
-        if y in (6, 7) and 2 <= x <= 5: return dark if (x + y) % 2 else sand
-        return sand if y == 1 else coal
-    if face == 'gora': return sand if x in (0, 7) else coal
-    return sand if y == 1 else dark if y in (3, 4) else coal
+        if y in (3, 4) and x in (1, 2, 5, 6): return eye if y == 4 and x in (2, 5) else dark
+        if y == 5 and x in (3, 4): return dark
+        if y == 6 and 1 <= x <= 6: return bone if x % 2 else dark
+        return dry
+    return scarf if face == 'tyl' and (y < 7 or x % 2) else 'CDB98C' if y == 5 else dry
 
 def cube(a, b, uv):
     """uv: pole 16x16 albo jeden prostokat dla wszystkich scian"""
@@ -121,14 +143,14 @@ LO, HI = .6, 15.4  # troche wieksza od glowy gracza razem z druga warstwa skina
 BOX = {'north': [0, 0, 4, 4], 'south': [4, 0, 8, 4], 'east': [8, 0, 12, 4], 'west': [12, 0, 16, 4], 'up': [0, 4, 4, 8], 'down': [4, 4, 8, 8]}
 SWATCH = lambda n: [8 + n, 4, 9 + n, 5]  # jednolite pola na dodatki
 HEADS = {
-    # kaptur ze szpicem z tylu i rabkiem nad twarza
-    'nocny_lowca': (head_lowca, ['1D2B4A', '2C7F8C', 'C9D4E6'], lambda: [
-        cube([-.4, 14, -.8], [16.4, 16.4, 5], SWATCH(0)), cube([-.4, 3, -.8], [1.6, 14, 2], SWATCH(1)), cube([14.4, 3, -.8], [16.4, 14, 2], SWATCH(1)),
-        cube([3, 11, 15.4], [13, 16.2, 18], SWATCH(0)), cube([5, 8, 15.4], [11, 11, 17], SWATCH(1)), cube([7, 14.8, -1.6], [9, 16.8, -.8], SWATCH(2))]),
-    # helm z nausznikami, antena i filtrem
-    'najemnik': (head_najemnik, ['262A31', 'A8E04A', 'B9A27A'], lambda: [
-        cube([15.4, 5, 5], [17.4, 11, 11], SWATCH(0)), cube([-1.4, 5, 5], [.6, 11, 11], SWATCH(0)), cube([16, 11, 7], [17, 20, 8], SWATCH(0)), cube([15.8, 20, 6.8], [17.2, 21.4, 8.2], SWATCH(1)),
-        cube([5, 1, -1.4], [11, 5, .6], SWATCH(0)), cube([2, 15.4, 2], [14, 16.6, 14], SWATCH(2))])}
+    # opaska z wezlem z tylu, uszy i mocna szczeka
+    'pudzian': (head_pudzian, ['B3262B', 'D9A078', '3A2A20'], lambda: [
+        cube([-.2, 9.8, -.2], [16.2, 12, 16.2], SWATCH(0)), cube([6.4, 9.6, 16], [9.6, 12.2, 17.6], SWATCH(0)), cube([5.4, 6, 16.2], [7.2, 10, 17], SWATCH(0)), cube([9, 5, 16.2], [10.8, 10, 17], SWATCH(0)),
+        cube([15.4, 5.4, 7], [16.8, 9, 9.6], SWATCH(1)), cube([-.8, 5.4, 7], [.6, 9, 9.6], SWATCH(1)), cube([2.4, 0, -.4], [13.6, 2.6, 2], SWATCH(1)), cube([1.6, 15.4, 1.6], [14.4, 16.4, 14.4], SWATCH(2))]),
+    # chusta zawinieta na glowie, zwisajacy koniec i szal pod broda
+    'lowca': (head_lowca, ['5A3B2A', '2F8F83', '3E281D'], lambda: [
+        cube([-.6, 13.4, -.8], [16.6, 16.6, 16.4], SWATCH(0)), cube([-.8, 12, -1], [16.8, 13.4, 16.6], SWATCH(1)), cube([3, 16.6, 3], [13, 18.2, 13], SWATCH(0)),
+        cube([10, 3, 16], [14, 13, 17.2], SWATCH(2)), cube([-.6, -.6, -.8], [16.6, 1.6, 16.4], SWATCH(2))])}
 
 def heads():
     for name, (paint_head, extra, parts) in HEADS.items():
@@ -175,7 +197,7 @@ def icon(top):
             elif ICON[y][x] == 'o': im.putpixel((x, y), shade(cloth(max(2, min(13, x)), y), .42))
     return im
 
-SUITS = {'spiderman': spiderman, 'hulk': hulk, 'astronauta': astronauta, 'nocny_lowca': nocny_lowca, 'najemnik': najemnik}
+SUITS = {'spiderman': spiderman, 'hulk': hulk, 'astronauta': astronauta, 'pudzian': pudzian, 'lowca': lowca}
 
 def build():
     for d in ('equipment', 'items', 'models/item', 'textures/item'): os.makedirs(f'{ASSETS}/{d}', exist_ok=True)

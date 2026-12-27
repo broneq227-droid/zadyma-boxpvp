@@ -2,12 +2,12 @@
   "layers": {
     "humanoid": [
       {
-        "texture": "zadyma:kostium_nocny_lowca"
+        "texture": "zadyma:kostium_pudzian"
       }
     ],
     "humanoid_leggings": [
       {
-        "texture": "zadyma:kostium_nocny_lowca"
+        "texture": "zadyma:kostium_pudzian"
       }
     ],
     "wings": [
