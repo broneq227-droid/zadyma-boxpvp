@@ -1,0 +1,1 @@
+{"model":{"type":"minecraft:composite","models":[{"type":"minecraft:condition","property":"minecraft:custom_model_data","on_true":{"type":"minecraft:model","model":"zadyma:item/tlo_bigwin"},"on_false":{"type":"minecraft:model","model":"zadyma:item/tlo_rzadkie"}},{"type":"minecraft:model","model":"minecraft:item/iron_horse_armor"}]}}
