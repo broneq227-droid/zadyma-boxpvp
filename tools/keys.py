@@ -21,7 +21,7 @@ KEY = '''
 ..........o42oo.
 ...........oo...
 '''.strip('\n').split('\n')
-COLORS = {'rzadka': (0.36, 0.95), 'epicka': (0.765, 0.85), 'kostiumow': (0.145, 1.0), 'czasu': (0.535, 0.65)}  # odcien, nasycenie
+COLORS = {'rzadka': (0.36, 0.95), 'epicka': (0.765, 0.85), 'kostiumow': (0.145, 1.0), 'czasu': (0.535, 0.65), 'petow': (0.07, 0.8)}  # odcien, nasycenie
 SHADE = {'1': (0.35, 1.0), '2': (0.8, 1.0), '3': (1.0, 0.82), '4': (1.0, 0.62), 'o': (1.0, 0.27)}  # mnoznik nasycenia, jasnosc
 
 def paint(hue, sat):

@@ -18,6 +18,7 @@ import kostiumy; kostiumy.build()
 import bigwin; bigwin.build()
 import gwiazdka; gwiazdka.build()
 import czek; czek.build()
+import moneta; moneta.build()
 json.dump({'pack': {'description': 'ZADYMA.GG', 'pack_format': 75, 'supported_formats': [15, 999], 'min_format': 15, 'max_format': 999}}, open('src/pack.mcmeta', 'w'), indent=2)
 with zipfile.ZipFile('zadyma.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for d, _, fs in sorted(os.walk('src')):

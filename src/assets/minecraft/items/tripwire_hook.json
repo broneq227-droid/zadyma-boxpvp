@@ -32,6 +32,13 @@
     }
    },
    {
+    "when": "klucz_petow",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/klucz_petow"
+    }
+   },
+   {
     "when": "klucz_luckydrop",
     "model": {
      "type": "minecraft:model",
