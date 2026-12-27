@@ -1,0 +1,19 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "pet_pszczola",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_pszczola"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:model",
+   "model": "minecraft:item/honeycomb"
+  }
+ }
+}
