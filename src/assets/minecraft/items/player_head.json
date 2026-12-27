@@ -1,0 +1,64 @@
+{
+ "model": {
+  "type": "minecraft:select",
+  "property": "minecraft:custom_model_data",
+  "cases": [
+   {
+    "when": "pet_kret",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_kret"
+    }
+   },
+   {
+    "when": "pet_zolw",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_zolw"
+    }
+   },
+   {
+    "when": "pet_lis",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_lis"
+    }
+   },
+   {
+    "when": "pet_sowa",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_sowa"
+    }
+   },
+   {
+    "when": "pet_pszczola",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_pszczola"
+    }
+   },
+   {
+    "when": "pet_wilk",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_wilk"
+    }
+   },
+   {
+    "when": "pet_smok",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/pet_smok"
+    }
+   }
+  ],
+  "fallback": {
+   "type": "minecraft:special",
+   "base": "minecraft:item/template_skull",
+   "model": {
+    "type": "minecraft:player_head"
+   }
+  }
+ }
+}

@@ -9,13 +9,6 @@
      "type": "minecraft:model",
      "model": "zadyma:item/ostrzalka"
     }
-   },
-   {
-    "when": "pet_kret",
-    "model": {
-     "type": "minecraft:model",
-     "model": "zadyma:item/pet_kret"
-    }
    }
   ],
   "fallback": {
