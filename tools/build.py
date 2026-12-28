@@ -17,6 +17,7 @@ import bossbar; bossbar.build()
 import kostiumy; kostiumy.build()
 import bigwin; bigwin.build()
 import gwiazdka; gwiazdka.build()
+import serca; serca.build()  # po gwiazdce: ta sama czcionka
 import czek; czek.build()
 import moneta; moneta.build()
 import strzalki; strzalki.build()
