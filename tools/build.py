@@ -23,6 +23,7 @@ import gwiazdka; gwiazdka.build()
 import serca; serca.build()  # po gwiazdce: ta sama czcionka
 import czek; czek.build()
 import moneta; moneta.build()
+import coinflip; coinflip.build()
 import strzalki; strzalki.build()
 import rzadkie; rzadkie.build()  # na koncu: owija przedmioty z reszty paczki
 json.dump({'pack': {'description': 'ZADYMA.GG', 'pack_format': 75, 'supported_formats': [15, 999], 'min_format': 15, 'max_format': 999}}, open('src/pack.mcmeta', 'w'), indent=2)
