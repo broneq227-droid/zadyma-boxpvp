@@ -72,6 +72,13 @@
      "type": "minecraft:model",
      "model": "zadyma:item/kilof_resin"
     }
+   },
+   {
+    "when": "kilof_zadymy",
+    "model": {
+     "type": "minecraft:model",
+     "model": "zadyma:item/kilof_zadymy"
+    }
    }
   ],
   "fallback": {

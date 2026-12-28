@@ -13,6 +13,7 @@ import ostrzalka; ostrzalka.build()
 import miecze; miecze.build()
 import kilofy; kilofy.build()
 import dodatki; dodatki.build()
+import zadymy; zadymy.build()  # po mieczach i kilofach
 import runy; runy.build()
 import eventowki; eventowki.build()
 import bossbar; bossbar.build()

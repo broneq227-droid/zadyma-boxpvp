@@ -75,23 +75,23 @@ oggo............
 .orkkorrkkorkko.
 ..ooo.oooo.ooo..
 '''),
-       'pole_zaglady': ('echo_shard', 'generated', {'o': '07060B', 'b': '15121E', 'B': '2A2338', 'p': '463A60', 'r': 'E3202E', 'R': 'FF6A5E', 'k': '7A0D18', 'w': 'FFE3D6', 's': '000000'}, '''
-.......kk.......
-..k...krrk...k..
-...kookrrkook...
-...obbbkkbbbbo..
-..oBpbbbbbbbbbo.
-..oppbokkobbbbo.
-.kobbokrrkobbok.
-krrkokrRwrkokrrk
-krrkokrwRrkokrrk
-.kobbokrrkobbok.
-..obbbokkobbBbo.
-..obbbbbbbbBBbo.
-...obbbbkkbbbo..
-...kookrrkook...
-..k...krrk...k..
-.......kk.......
+       'pole_zaglady': ('echo_shard', 'generated', {'o': '050308', 'b': '1A0F22', 'v': '3A1A4A', 'f': '6B1F78', 'W': 'F4EEE2', 'w': 'D5CBBB', 'g': 'A0937F', 'h': '6C5F52', 'r': 'FF2A2A', 'R': 'FFB08A', 'k': '8A0F18'}, '''
+...f......f.....
+..fv..f...vf..f.
+..vb.fvf.fbv.fv.
+.fbbvvbbvvbbfbv.
+.vboooooooooobbf
+fbooWWWWWWwwoobv
+vboWWWWWWWwwgobv
+vboWooWWooowgobb
+.boWokrWokrwgob.
+.boWkrRwkrRggob.
+..ooWWkowwgghob.
+..booWWwwgghoob.
+...booohohohob..
+...bowowowoob...
+....booooobb....
+......bbbb......
 ''')}
 # wedka po zarzuceniu ma inny obrazek: nazwa -> nazwa po zarzuceniu
 CAST = {'kotwica': 'kotwica_rzut'}

@@ -233,6 +233,13 @@
       "type": "minecraft:model",
       "model": "zadyma:item/miecz_resin"
      }
+    },
+    {
+     "when": "miecz_zadymy",
+     "model": {
+      "type": "minecraft:model",
+      "model": "zadyma:item/miecz_zadymy"
+     }
     }
    ],
    "fallback": {
