@@ -12,6 +12,7 @@ import keys; keys.build()  # klucze do skrzyn
 import ostrzalka; ostrzalka.build()
 import miecze; miecze.build()
 import kilofy; kilofy.build()
+import dodatki; dodatki.build()
 import runy; runy.build()
 import eventowki; eventowki.build()
 import bossbar; bossbar.build()
