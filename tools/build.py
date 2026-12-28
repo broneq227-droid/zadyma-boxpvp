@@ -11,6 +11,7 @@ json.dump({'providers': [{'type': 'space', 'advances': {'\uE002': -1}}, bitmap('
 import keys; keys.build()  # klucze do skrzyn
 import ostrzalka; ostrzalka.build()
 import miecze; miecze.build()
+import kilofy; kilofy.build()
 import runy; runy.build()
 import eventowki; eventowki.build()
 import bossbar; bossbar.build()
