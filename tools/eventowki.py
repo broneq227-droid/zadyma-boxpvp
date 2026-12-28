@@ -74,6 +74,24 @@ oggo............
 .oRrkoRrrkoRrko.
 .orkkorrkkorkko.
 ..ooo.oooo.ooo..
+'''),
+       'pole_zaglady': ('echo_shard', 'generated', {'o': '07060B', 'b': '15121E', 'B': '2A2338', 'p': '463A60', 'r': 'E3202E', 'R': 'FF6A5E', 'k': '7A0D18', 'w': 'FFE3D6', 's': '000000'}, '''
+.......kk.......
+..k...krrk...k..
+...kookrrkook...
+...obbbkkbbbbo..
+..oBpbbbbbbbbbo.
+..oppbokkobbbbo.
+.kobbokrrkobbok.
+krrkokrRwrkokrrk
+krrkokrwRrkokrrk
+.kobbokrrkobbok.
+..obbbokkobbBbo.
+..obbbbbbbbBBbo.
+...obbbbkkbbbo..
+...kookrrkook...
+..k...krrk...k..
+.......kk.......
 ''')}
 # wedka po zarzuceniu ma inny obrazek: nazwa -> nazwa po zarzuceniu
 CAST = {'kotwica': 'kotwica_rzut'}
